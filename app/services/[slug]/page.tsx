@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import PriceDisplay from "@/components/PriceDisplay";
+import HeroBackgroundScene from "@/components/HeroBackgroundScene";
 import ClientWorkShowcase, { type ClientWorkItem } from "@/components/ClientWorkShowcase";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
@@ -158,45 +159,102 @@ export default async function ServiceDetailPage({
   return (
     <>
       <JsonLd data={serviceSchema} />
-      <SiteHeader active="services" />
+      <SiteHeader active="services" tone="dark" />
 
       <main
         className="service-detail-main"
         style={{ ["--accent" as string]: category.accent }}
       >
-        <section className="service-hero" aria-labelledby="service-title">
-          <div className="service-hero-inner">
-            <div className="service-hero-copy">
-              <nav className="service-breadcrumb" aria-label="Breadcrumb">
-                <Link href="/">Home</Link>
-                <span className="sep">/</span>
-                <Link href="/services">Services</Link>
-                <span className="sep">/</span>
-                <span className="current">{service.title}</span>
-              </nav>
-              <span className="service-tag">{category.name}</span>
-              <h1 id="service-title">{service.title}</h1>
-              <p className="service-tagline">{service.tagline}</p>
-              <p className="service-summary">{service.summary}</p>
-              <div className="service-hero-actions">
-                <Link href="/contact" className="about-btn-primary">
+        <section className="svc-hero" aria-labelledby="service-title">
+          <HeroBackgroundScene />
+
+          <div className="svc-hero-meta">
+            <nav className="svc-hero-crumbs" aria-label="Breadcrumb">
+              <Link href="/">Home</Link>
+              <span aria-hidden="true">/</span>
+              <Link href="/services">Services</Link>
+              <span aria-hidden="true">/</span>
+              <span aria-current="page">{serviceName}</span>
+            </nav>
+            <span className="svc-hero-meta-right">
+              {category.name} · Bengaluru, India
+            </span>
+          </div>
+
+          <div className="svc-hero-grid">
+            <div className="svc-hero-copy">
+              <span className="svc-hero-eyebrow">
+                <span className="svc-hero-dot" aria-hidden="true" />
+                {category.name}
+              </span>
+              <h1 id="service-title" className={serviceName.length > 30 ? "is-long" : undefined}>
+                {serviceName}
+              </h1>
+              <p className="svc-hero-tagline">{service.tagline}</p>
+              <p className="svc-hero-summary">{service.summary}</p>
+              <div className="svc-hero-actions">
+                <Link href="/contact" className="svc-btn-primary">
                   Start a Project {arrow}
                 </Link>
-                <Link href="/services" className="about-btn-ghost">
-                  All services
-                </Link>
+                {pricing ? (
+                  <Link href={`/pricing/#price-${pricing.slug}`} className="svc-btn-ghost">
+                    {pricing.quoteOnly ? "Project pricing" : "From "}
+                    {pricing.quoteOnly ? null : (
+                      <PriceDisplay
+                        price={pricing.price}
+                        multiplier={pricing.usdMultiplier}
+                        cadence={pricing.cadence}
+                        quoteOnly={pricing.quoteOnly}
+                      />
+                    )}
+                  </Link>
+                ) : (
+                  <Link href="/services" className="svc-btn-ghost">
+                    All services
+                  </Link>
+                )}
               </div>
+              <ul className="svc-hero-assurances" aria-label="How we work">
+                <li>Reply within one working day</li>
+                <li>Fixed scope &amp; clear timeline</li>
+                <li>Senior team, no hand-offs</li>
+              </ul>
             </div>
-            <figure className="service-hero-visual">
-              <Image
-                src={service.image}
-                alt={service.imageAlt}
-                width={1440}
-                height={960}
-                priority
-              />
-            </figure>
+
+            <aside className="svc-hero-panel" aria-label={`${serviceName} at a glance`}>
+              <figure className="svc-hero-visual">
+                <Image
+                  src={service.image}
+                  alt={service.imageAlt}
+                  width={1440}
+                  height={960}
+                  priority
+                />
+              </figure>
+              <div className="svc-hero-included">
+                <span>What&rsquo;s included</span>
+                <ul>
+                  {service.deliverables.slice(0, 4).map((item) => (
+                    <li key={item}>
+                      <span className="svc-hero-tick">{tick}</span>
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </aside>
           </div>
+
+          {service.outcomes.length > 0 ? (
+            <ol className="svc-hero-outcomes" aria-label="Outcomes you can expect">
+              {service.outcomes.slice(0, 3).map((item) => (
+                <li key={item}>
+                  <span className="svc-hero-outcome-mark" aria-hidden="true">{tick}</span>
+                  <p>{item}</p>
+                </li>
+              ))}
+            </ol>
+          ) : null}
         </section>
 
         <section className="service-detail-body" aria-label={`${service.title} details`}>

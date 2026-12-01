@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import HeroBackgroundScene from "@/components/HeroBackgroundScene";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import TrackedContactLink from "@/components/TrackedContactLink";
@@ -72,60 +73,102 @@ export default function ServicesPage() {
   return (
     <>
       <JsonLd data={servicesSchema} />
-      <SiteHeader active="services" />
+      <SiteHeader active="services" tone="dark" />
 
       <main className="services-main">
-        <section className="services-hero" aria-labelledby="services-hero-title">
-          <div className="services-hero-inner">
-            <span className="about-badge">Our services</span>
-            <h1 id="services-hero-title">
-              Everything you need to build, connect,
-              <span> and grow.</span>
-            </h1>
-            <p>
-              From a premium website to the software, automation, and marketing behind
-              it — we cover the full journey, so your digital presence and your
-              operations finally work as one system.
-            </p>
-            <div className="services-hero-actions">
-              <Link href="/contact" className="about-btn-primary">
-                Start a Project {arrow}
-              </Link>
-              <TrackedContactLink href="tel:+918197731627" className="about-btn-ghost">
-                Book a discovery call
-              </TrackedContactLink>
-            </div>
-            <ul className="services-coverage" aria-label="What we cover">
-              {coverage.map((item, index) => (
-                <li key={item}>
-                  <span>{item}</span>
-                  {index < coverage.length - 1 && (
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <path d="M9 6l6 6-6 6" />
-                    </svg>
-                  )}
-                </li>
-              ))}
-            </ul>
-            <div className="services-hero-proof" aria-label="Service delivery highlights">
-              <div>
-                <strong>20+</strong>
-                <span>Projects delivered</span>
-              </div>
-              <div>
-                <strong>19+</strong>
-                <span>Focused services</span>
-              </div>
-              <div>
-                <strong>4</strong>
-                <span>Connected delivery layers</span>
-              </div>
-              <div>
-                <strong>1</strong>
-                <span>Partner for website, systems, and growth</span>
-              </div>
-            </div>
+        <section className="svc-hero svc-hero-index" aria-labelledby="services-hero-title">
+          <HeroBackgroundScene />
+
+          <div className="svc-hero-meta">
+            <nav className="svc-hero-crumbs" aria-label="Breadcrumb">
+              <Link href="/">Home</Link>
+              <span aria-hidden="true">/</span>
+              <span aria-current="page">Services</span>
+            </nav>
+            <span className="svc-hero-meta-right">
+              {allServices.length} services · {serviceCategories.length} practice areas
+            </span>
           </div>
+
+          <div className="svc-hero-grid">
+            <div className="svc-hero-copy">
+              <span className="svc-hero-eyebrow">
+                <span className="svc-hero-dot" aria-hidden="true" />
+                Our services
+              </span>
+              <h1 id="services-hero-title" className="is-long">
+                Everything you need to build, connect, and grow.
+              </h1>
+              <p className="svc-hero-tagline">
+                One partner for your website, your systems, and your growth.
+              </p>
+              <p className="svc-hero-summary">
+                From a premium website to the software, automation, and marketing behind
+                it, we cover the full journey so your digital presence and your operations
+                finally work as one system.
+              </p>
+              <div className="svc-hero-actions">
+                <Link href="/contact" className="svc-btn-primary">
+                  Start a Project {arrow}
+                </Link>
+                <TrackedContactLink href="tel:+918197731627" className="svc-btn-ghost">
+                  Book a discovery call
+                </TrackedContactLink>
+              </div>
+              <ul className="svc-hero-assurances" aria-label="What we cover">
+                {coverage.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
+
+            <aside className="svc-hero-panel svc-hero-areas" aria-label="Practice areas">
+              <div className="svc-hero-areas-head">
+                <span>Practice areas</span>
+                <small>Jump to a section</small>
+              </div>
+              <ul>
+                {serviceCategories.map((category) => (
+                  <li key={category.slug}>
+                    <a
+                      href={`#cat-${category.slug}`}
+                      style={{ ["--accent" as string]: category.accent }}
+                    >
+                      <span className="svc-area-icon" aria-hidden="true">
+                        {category.icon}
+                      </span>
+                      <span className="svc-area-copy">
+                        <strong>{category.name}</strong>
+                        <small>
+                          {category.services.length} services
+                        </small>
+                      </span>
+                      <span className="svc-area-arrow">{arrow}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </aside>
+          </div>
+
+          <dl className="svc-hero-outcomes svc-hero-stats" aria-label="Service delivery highlights">
+            <div>
+              <dt>Projects delivered</dt>
+              <dd>20+</dd>
+            </div>
+            <div>
+              <dt>Focused services</dt>
+              <dd>{allServices.length}</dd>
+            </div>
+            <div>
+              <dt>Connected delivery layers</dt>
+              <dd>{coverage.length}</dd>
+            </div>
+            <div>
+              <dt>Partner for website, systems, and growth</dt>
+              <dd>1</dd>
+            </div>
+          </dl>
         </section>
 
         {serviceCategories.map((category) => (
