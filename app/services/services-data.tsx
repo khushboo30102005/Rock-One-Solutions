@@ -56,7 +56,7 @@ export const serviceCategories: ServiceCategory[] = [
       {
         slug: "custom-website-development",
         title: "Custom Web Development",
-        image: "/service-detail-visuals/custom-website-development.png",
+        image: "/service-detail-visuals/custom-website-development-v2.png",
         imageAlt: "Custom website development workspace with website screens, code, and wireframes",
         tagline: "Premium, conversion-led websites built to earn trust fast.",
         summary:
@@ -76,7 +76,7 @@ export const serviceCategories: ServiceCategory[] = [
       {
         slug: "ux-ui-design",
         title: "Conversion-Focused UX/UI Web Design Services | Rock One Solutions",
-        image: "/service-detail-visuals/ux-ui-design.png",
+        image: "/service-detail-visuals/ux-ui-design-v2.png",
         imageAlt: "UX and UI design workshop with prototype screens, journey maps, and color swatches",
         tagline: "Interfaces that feel intuitive and look unmistakably yours.",
         summary: "Transform your digital product with user-centric UX/UI web design. We craft high-converting interfaces, interactive wireframes, intuitive prototypes, and scalable design systems for web and mobile.",
@@ -158,7 +158,7 @@ export const serviceCategories: ServiceCategory[] = [
       {
         slug: "custom-software-development",
         title: "Custom Software & Enterprise Solutions | Rock One Solutions",
-        image: "/service-detail-visuals/custom-software-development.png",
+        image: "/service-detail-visuals/custom-software-development-v2.png",
         imageAlt: "Custom software development workspace with internal tool screens and architecture plans",
         tagline: "Purpose-built tools that replace scattered spreadsheets.",
         summary:
@@ -181,7 +181,7 @@ export const serviceCategories: ServiceCategory[] = [
       {
         slug: "app-development",
         title: "Mobile App Development",
-        image: "/service-detail-visuals/app-development.png",
+        image: "/service-detail-visuals/app-development-v2.png",
         imageAlt: "App development workspace with mobile screens, tablet prototype, and user journey map",
         tagline: "Business apps built around real user journeys.",
         summary:
@@ -203,7 +203,7 @@ export const serviceCategories: ServiceCategory[] = [
       {
         slug: "crm-systems",
         title: "Custom CRM Systems",
-        image: "/service-detail-visuals/crm-systems.png",
+        image: "/service-detail-visuals/crm-systems-v2.png",
         imageAlt: "CRM systems workspace with lead pipeline screen and follow-up flow planning",
         tagline: "Custom CRM Development & Business Lead Management Systems",
         summary:
@@ -245,7 +245,7 @@ export const serviceCategories: ServiceCategory[] = [
       {
         slug: "workflow-automation",
         title: "Business Process & Workflow Automation Services | Rock One Solutions",
-        image: "/service-detail-visuals/workflow-automation.png",
+        image: "/service-detail-visuals/workflow-automation-v2.png",
         imageAlt: "Workflow automation workspace showing form, email, CRM, and approval handoff planning",
         tagline: "Connect the steps and remove the busywork.",
         summary: "Eliminate manual tasks with custom business workflow automation. We seamlessly integrate CRMs, third-party apps, and web forms to streamline operations, save time, and prevent costly errors.",
@@ -285,7 +285,7 @@ export const serviceCategories: ServiceCategory[] = [
       {
         slug: "seo",
         title: "SEO & Growth Marketing",
-        image: "/service-detail-visuals/seo.png",
+        image: "/service-detail-visuals/seo-v2.png",
         imageAlt: "SEO strategy workspace with content map, keyword cards, and technical audit notes",
         tagline: "Attract organic, high-intent search traffic.",
         summary:
@@ -424,7 +424,7 @@ export const serviceCategories: ServiceCategory[] = [
       {
         slug: "ai-voice-agent",
         title: "Custom AI Voice Agents",
-        image: "/service-detail-visuals/ai-voice-agent.png",
+        image: "/service-detail-visuals/ai-voice-agent-v2.png",
         imageAlt: "AI voice agent planning workspace with headset, microphone, call flow, and CRM handoff notes",
         tagline: "Custom AI Voice Agent Development for Automated Business Calls & Leads",
         summary:
