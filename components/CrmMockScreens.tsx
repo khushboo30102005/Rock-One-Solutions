@@ -825,14 +825,14 @@ export const crmScreens: CrmChapter[] = [
     node: (
       <img
         src="/images/crm-dashboard.png"
-        alt="Auto Parts CRM Dashboard"
+        alt="Auto parts CRM dashboard showing pipeline health, open follow-ups, shipment alerts, and revenue metrics"
         className="cm-screen-img"
       />
     ),
     stageNode: (
       <img
         src="/images/crm-dashboard-stage.jpg"
-        alt="Auto Parts CRM Dashboard"
+        alt="Custom auto parts CRM dashboard with sales pipeline, follow-up tasks, and shipment tracking"
         className="cm-screen-img"
       />
     )

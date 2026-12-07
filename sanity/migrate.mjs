@@ -333,6 +333,9 @@ async function migrateClientLogos() {
     { name: "Intracia Technologies", src: "/client-logos/intracia-technologies-client.png", slug: "intracia-technologies" },
     { name: "Pacific Express Trucking", src: "/client-logos/pacific-express-trucking.png", slug: "pacific-express-trucking", fit: "mark" },
     { name: "Subhash Chandra Jyotish", src: "/client-logos/subhash-chandra-jyotish-mark.png", slug: "subhash-chandra-jyotish", fit: "mark" },
+    { name: "RoadX Auto Parts", src: "/client-logos/roadx-auto-parts.png", slug: "roadx-auto-parts" },
+    { name: "Hubline Auto Parts", src: "/client-logos/hubline-auto-parts.png", slug: "hubline-auto-parts" },
+    { name: "GoGlobal Educons", src: "/client-logos/goglobal-educons.png", slug: "goglobal-educons", fit: "mark" },
   ];
 
   for (let i = 0; i < logos.length; i++) {

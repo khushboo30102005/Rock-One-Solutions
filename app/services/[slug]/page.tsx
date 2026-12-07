@@ -391,7 +391,7 @@ export default async function ServiceDetailPage({
                   <figure className="service-related-thumb">
                     <Image
                       src={item.image}
-                      alt=""
+                      alt={item.imageAlt}
                       width={640}
                       height={420}
                     />

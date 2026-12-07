@@ -6,6 +6,7 @@ import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import { workProjects as localWorkProjects } from "@/app/work/work-data";
 import { getAllWorkProjects } from "@/lib/sanity.content";
+import { websiteCaseStudies } from "./website-case-studies";
 import JsonLd from "@/components/JsonLd";
 import { graph, itemListNode, webPageNode } from "@/lib/schema/builders";
 import { SCHEMA_IDS } from "@/lib/schema/site";
@@ -23,8 +24,59 @@ export const metadata: Metadata = {
   }
 };
 
+type CaseStudyCard = {
+  slug: string;
+  client: string;
+  title: string;
+  summary: string;
+  image: string;
+  imageAlt: string;
+  brand: boolean;
+  caseStudyHref: string;
+  secondary?: { href: string; label: string; external: boolean };
+  facts: { problem: string; intervention: string; result: string };
+};
+
+/* Index-card facts for the CRM case study (its page is a hand-built layout). */
+const crmFacts = {
+  problem: "Critical sales and fulfilment work was split across disconnected tools.",
+  intervention: "One role-based product connecting the full order lifecycle.",
+  result: "A visible record from lead capture through delivery and follow-up."
+};
+
 export default async function CaseStudiesPage() {
-  const workProjects = await getAllWorkProjects();
+  // Only projects that actually have a case study page are listed here.
+  const productCards: CaseStudyCard[] = (await getAllWorkProjects())
+    .filter((project) => project.caseStudyHref)
+    .map((project) => ({
+      slug: project.slug,
+      client: project.client,
+      title: project.title,
+      summary: project.summary,
+      image: project.image,
+      imageAlt: project.imageAlt,
+      brand: false,
+      caseStudyHref: project.caseStudyHref,
+      secondary: { href: project.projectHref, label: "View product", external: false },
+      facts: crmFacts
+    }));
+
+  const websiteCards: CaseStudyCard[] = websiteCaseStudies.map((study) => ({
+    slug: study.slug,
+    client: study.client,
+    title: study.title,
+    summary: study.summary,
+    image: study.hero.src,
+    imageAlt: study.hero.alt,
+    brand: study.hero.mode === "brand",
+    caseStudyHref: `/case-studies/${study.slug}`,
+    secondary: study.liveUrl
+      ? { href: study.liveUrl, label: "Visit website", external: true }
+      : undefined,
+    facts: study.cardFacts
+  }));
+
+  const workProjects = [...productCards, ...websiteCards];
   const caseStudiesSchema = graph(
     webPageNode({
       type: "CollectionPage",
@@ -63,20 +115,29 @@ export default async function CaseStudiesPage() {
                 <h2>{project.title}</h2>
                 <p className="case-index-lede">{project.summary}</p>
                 <dl className="case-index-facts">
-                  <div><dt>Problem</dt><dd>Critical sales and fulfilment work was split across disconnected tools.</dd></div>
-                  <div><dt>Intervention</dt><dd>One role-based product connecting the full order lifecycle.</dd></div>
-                  <div><dt>Result</dt><dd>A visible record from lead capture through delivery and follow-up.</dd></div>
+                  <div><dt>Problem</dt><dd>{project.facts.problem}</dd></div>
+                  <div><dt>Intervention</dt><dd>{project.facts.intervention}</dd></div>
+                  <div><dt>Result</dt><dd>{project.facts.result}</dd></div>
                 </dl>
                 <div className="work-project-actions">
                   <Link className="work-button work-button-primary" href={project.caseStudyHref}>
                     Read case study <span aria-hidden="true">↗</span>
                   </Link>
-                  <Link className="work-text-link" href={project.projectHref}>
-                    View product <span aria-hidden="true">→</span>
-                  </Link>
+                  {project.secondary?.external ? (
+                    <a className="work-text-link" href={project.secondary.href} target="_blank" rel="noopener noreferrer">
+                      {project.secondary.label} <span aria-hidden="true">↗</span>
+                    </a>
+                  ) : project.secondary ? (
+                    <Link className="work-text-link" href={project.secondary.href}>
+                      {project.secondary.label} <span aria-hidden="true">→</span>
+                    </Link>
+                  ) : null}
                 </div>
               </div>
-              <Link className="case-index-media" href={project.caseStudyHref}>
+              <Link
+                className={`case-index-media${project.brand ? " is-brand" : ""}`}
+                href={project.caseStudyHref}
+              >
                 <Image
                   src={project.image}
                   alt={project.imageAlt}

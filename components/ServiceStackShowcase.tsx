@@ -19,7 +19,8 @@ const services = [
       "Premium websites, landing pages, and redesigns built around trust, speed, and conversion.",
     href: "/services/custom-website-development",
     tags: ["Landing pages", "Redesigns", "Conversion-focused"],
-    image: "/service-visuals/compact-clear/website-development.png"
+    image: "/service-visuals/compact-clear/website-development.png",
+    imageAlt: "Custom website development illustration with browser layout, image blocks, cursor, and code icon"
   },
   {
     label: "Software & CRM",
@@ -28,7 +29,8 @@ const services = [
       "Custom apps, client portals, CRM setup, and internal systems that make work easier to track.",
     href: "/rock-one-build",
     tags: ["Client portals", "CRM setup", "Internal tools"],
-    image: "/service-visuals/compact-clear/software-crm.png"
+    image: "/service-visuals/compact-clear/software-crm.png",
+    imageAlt: "Custom software and CRM development illustration with database connected to customer profile records"
   },
   {
     label: "Workflow Automation",
@@ -37,7 +39,8 @@ const services = [
       "Form routing, alerts, follow-up, and status updates connected into a cleaner operating flow.",
     href: "/rock-one-automation",
     tags: ["Form routing", "Instant alerts", "Auto follow-ups"],
-    image: "/service-visuals/compact-clear/workflow-automation.png"
+    image: "/service-visuals/compact-clear/workflow-automation.png",
+    imageAlt: "Business workflow automation illustration with form, email, chat, and approval steps connected in a flow"
   },
   {
     label: "Revenue Growth",
@@ -46,7 +49,8 @@ const services = [
       "SEO, paid campaigns, tracking, and performance reviews shaped around qualified opportunities.",
     href: "/revenue-with-rock-one-solution",
     tags: ["SEO", "Paid campaigns", "Lead tracking"],
-    image: "/service-visuals/compact-clear/seo-revenue.png"
+    image: "/service-visuals/compact-clear/seo-revenue.png",
+    imageAlt: "SEO and revenue growth illustration with search bar, analytics chart, rising growth arrow, and target"
   },
   {
     label: "AI Consultation",
@@ -55,7 +59,8 @@ const services = [
       "Agent planning, AI-assisted workflows, and automation ideas designed for real operations.",
     href: "/rock-one-agents-ai-consultation",
     tags: ["Agent planning", "AI workflows", "Use-case mapping"],
-    image: "/service-visuals/compact-clear/ai-consultation.png"
+    image: "/service-visuals/compact-clear/ai-consultation.png",
+    imageAlt: "AI consultation illustration with AI assistants, neural network core, documents, and connected data"
   },
   {
     label: "Remote Team",
@@ -64,7 +69,8 @@ const services = [
       "Recurring website, software, CRM, SEO, and marketing tasks handled during your agreed shift.",
     href: "/remote-tech-team",
     tags: ["Dedicated shift", "Priority tasks", "Ongoing support"],
-    image: "/service-visuals/compact-clear/remote-support.png"
+    image: "/service-visuals/compact-clear/remote-support.png",
+    imageAlt: "Remote tech support illustration with headset, laptop, priority task list, and fast response clock"
   }
 ];
 
@@ -229,7 +235,7 @@ export default function ServiceStackShowcase() {
                   <span className="wwd-orbit wwd-orbit-inner" aria-hidden="true" />
                   <span className="wwd-tilt">
                     <span className="wwd-visual-glow" aria-hidden="true" />
-                    <img src={service.image} alt="" width={300} height={300} />
+                    <img src={service.image} alt={service.imageAlt} width={300} height={300} />
                   </span>
                 </figure>
 

@@ -48,7 +48,7 @@ export default function ClientWorkShowcase({
               <figure className={`${styles.media} ${item.imageMode ? styles[item.imageMode] : ""}`}>
                 <Image
                   src={item.image}
-                  alt={item.imageAlt ?? ""}
+                  alt={item.imageAlt || `${item.client} – ${item.title}`}
                   width={1600}
                   height={1000}
                   sizes={layout === "feature" ? "(max-width: 900px) 100vw, 56vw" : "(max-width: 760px) 100vw, 33vw"}

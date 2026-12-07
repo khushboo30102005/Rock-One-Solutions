@@ -63,7 +63,7 @@ export default function TechStackMarquee() {
                       >
                         <img
                           src={tech.src}
-                          alt=""
+                          alt={copy === 1 || itemIndex >= row.length ? "" : `${tech.name} logo`}
                           className="tech-pill-logo"
                           width={22}
                           height={22}

@@ -22,6 +22,9 @@ const staticPaths = [
   "/work/auto-parts-crm/",
   "/case-studies/",
   "/case-studies/auto-parts-crm/",
+  "/case-studies/ssp-group/",
+  "/case-studies/drivex-auto-parts/",
+  "/case-studies/mee-car-rental/",
 ];
 
 function absoluteUrl(path: string) {

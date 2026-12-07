@@ -721,3 +721,18 @@
   .work-project-media img,
   .case-index-media img { transition: none; }
 }
+
+/* Case study index: client logo instead of a screenshot. */
+.case-index-media.is-brand {
+  display: grid;
+  place-items: center;
+  background:
+    linear-gradient(135deg, rgba(240, 79, 44, .06), transparent 52%),
+    #f0f2f6;
+}
+
+.case-index-media.is-brand img {
+  width: 62%;
+  height: auto;
+  max-height: 60%;
+}

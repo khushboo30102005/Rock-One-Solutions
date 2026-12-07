@@ -24,6 +24,7 @@ export type WebsiteLaunch = {
   href: string;
   cta: string;
   external?: boolean;
+  caseStudyHref?: string;
 };
 
 export const workProjects: WorkProject[] = [
@@ -46,15 +47,16 @@ export const workProjects: WorkProject[] = [
 export const websiteLaunches: WebsiteLaunch[] = [
   {
     slug: "ssp-group",
-    client: "SSP Group",
+    client: "S&S Properties (SSP Group)",
     title: "Real estate website",
     summary:
       "A structured real estate website that presents the company, its property offering, and clear enquiry paths for prospective customers.",
     services: ["Website development", "Real estate UX", "Lead capture"],
-    image: "/client-logos/ssp-group.png",
-    imageAlt: "SSP Group logo",
-    imageMode: "brand",
+    image: "/work/client-sites/ss-properties-real-estate.png",
+    imageAlt: "S&S Properties real estate website homepage built by Rock One Solutions",
+    imageMode: "screenshot",
     href: "https://sspgroup.org.in/",
+    caseStudyHref: "/case-studies/ssp-group",
     cta: "Visit website",
     external: true
   },
@@ -69,6 +71,7 @@ export const websiteLaunches: WebsiteLaunch[] = [
     imageAlt: "DriveX Auto Parts website showing used engines and transmissions",
     imageMode: "screenshot",
     href: "https://drivexautoparts.com/",
+    caseStudyHref: "/case-studies/drivex-auto-parts",
     cta: "Visit website",
     external: true
   },
@@ -80,10 +83,11 @@ export const websiteLaunches: WebsiteLaunch[] = [
       "A cleaner booking and enquiry experience that presents rental services clearly and helps customers move quickly from browsing to contact.",
     services: ["Website development", "Booking UX", "Enquiry flow"],
     image: "/client-logos/mee-car-rentals.png",
-    imageAlt: "Mee Car Rental logo",
+    imageAlt: "Mee Car Rental logo – car rental website client of Rock One Solutions",
     imageMode: "brand",
     href: "/services/custom-website-development/",
-    cta: "Explore website development"
+    cta: "Explore website development",
+    caseStudyHref: "/case-studies/mee-car-rental"
   }
 ];
 

@@ -75,7 +75,7 @@ export const serviceCategories: ServiceCategory[] = [
       },
       {
         slug: "ux-ui-design",
-        title: "Conversion-Focused UX/UI Web Design Services | Rock One Solutions",
+        title: "Conversion-Focused UX/UI Web Design Services",
         image: "/service-detail-visuals/ux-ui-design-v2.png",
         imageAlt: "UX and UI design workshop with prototype screens, journey maps, and color swatches",
         tagline: "Interfaces that feel intuitive and look unmistakably yours.",
@@ -157,7 +157,7 @@ export const serviceCategories: ServiceCategory[] = [
     services: [
       {
         slug: "custom-software-development",
-        title: "Custom Software & Enterprise Solutions | Rock One Solutions",
+        title: "Custom Software & Enterprise Solutions",
         image: "/service-detail-visuals/custom-software-development-v2.png",
         imageAlt: "Custom software development workspace with internal tool screens and architecture plans",
         tagline: "Purpose-built tools that replace scattered spreadsheets.",
@@ -244,7 +244,7 @@ export const serviceCategories: ServiceCategory[] = [
       },
       {
         slug: "workflow-automation",
-        title: "Business Process & Workflow Automation Services | Rock One Solutions",
+        title: "Business Process & Workflow Automation Services",
         image: "/service-detail-visuals/workflow-automation-v2.png",
         imageAlt: "Workflow automation workspace showing form, email, CRM, and approval handoff planning",
         tagline: "Connect the steps and remove the busywork.",

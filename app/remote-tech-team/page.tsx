@@ -253,7 +253,7 @@ export default function RemoteTechTeamPage() {
               summary:
                 "Dedicated working capacity, priority-led planning, and ongoing technical support delivered through a consistent remote partnership.",
               image: "/client-logos/intracia-technologies-client.png",
-              imageAlt: "Intracia Technologies logo",
+              imageAlt: "Intracia Technologies logo – remote tech team client of Rock One Solutions",
               imageMode: "brand",
               href: "https://intraciatechnologies.com/",
               label: "Remote Team",

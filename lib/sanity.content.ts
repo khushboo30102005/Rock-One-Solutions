@@ -243,7 +243,7 @@ function sanityWorkToLocal(s: SanityWorkProject): WorkProject {
     summary: s.summary,
     description: s.description || "",
     services: s.servicesDelivered || [],
-    imageAlt: s.coverImage?.alt || "",
+    imageAlt: s.coverImage?.alt || `${s.clientName} – ${s.projectTitle}`,
     image: s.coverImage?.asset?.url || "",
     projectHref: s.projectHref || `/work/${s.slug}`,
     caseStudyHref: s.caseStudyHref || "",

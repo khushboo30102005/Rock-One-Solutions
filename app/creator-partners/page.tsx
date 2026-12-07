@@ -210,7 +210,7 @@ function initials(name: string) {
 /** Creator photo when we have one, otherwise their initials. */
 function CreatorAvatar({ creator }: { creator: Creator }) {
   if (!creator.photo) return <>{initials(creator.name)}</>;
-  return <Image src={creator.photo} alt="" width={104} height={104} />;
+  return <Image src={creator.photo} alt={`${creator.name}, Rock One Solutions creator partner`} width={104} height={104} />;
 }
 
 /** Creators with a Rock One website first, then by audience size. */

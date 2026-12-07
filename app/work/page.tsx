@@ -33,7 +33,8 @@ const workSchema = graph(
 );
 
 export default async function WorkPage() {
-  const workProjects = await getAllWorkProjects();
+  // Website projects have their own section below; keep this one to products with a case study.
+  const workProjects = (await getAllWorkProjects()).filter((project) => project.caseStudyHref);
   const websiteLaunches = getWebsiteLaunches();
 
   return (
@@ -121,15 +122,22 @@ export default async function WorkPage() {
                   <ul className="work-service-list" aria-label={`${project.client} services`}>
                     {project.services.map((service) => <li key={service}>{service}</li>)}
                   </ul>
-                  {project.external ? (
-                    <a className="work-text-link" href={project.href} target="_blank" rel="noreferrer">
-                      {project.cta} <span aria-hidden="true">↗</span>
-                    </a>
-                  ) : (
-                    <Link className="work-text-link" href={project.href}>
-                      {project.cta} <span aria-hidden="true">→</span>
-                    </Link>
-                  )}
+                  <div className="work-project-actions">
+                    {project.caseStudyHref ? (
+                      <Link className="work-text-link" href={project.caseStudyHref}>
+                        Read case study <span aria-hidden="true">→</span>
+                      </Link>
+                    ) : null}
+                    {project.external ? (
+                      <a className="work-text-link" href={project.href} target="_blank" rel="noreferrer">
+                        {project.cta} <span aria-hidden="true">↗</span>
+                      </a>
+                    ) : project.caseStudyHref ? null : (
+                      <Link className="work-text-link" href={project.href}>
+                        {project.cta} <span aria-hidden="true">→</span>
+                      </Link>
+                    )}
+                  </div>
                 </div>
               </article>
             ))}
