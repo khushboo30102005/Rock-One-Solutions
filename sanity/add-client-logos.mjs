@@ -20,10 +20,11 @@ if (!projectId || !token) {
 
 const client = createClient({ projectId, dataset, token, apiVersion: "2024-01-01", useCdn: false });
 
+// Only the logos listed here are uploaded. Already-added logos (RoadX, Hubline,
+// GoGlobal at orders 10–12) are left out so they are not re-uploaded.
 const logos = [
-  { name: "RoadX Auto Parts", src: "/client-logos/roadx-auto-parts.png", slug: "roadx-auto-parts", order: 10 },
-  { name: "Hubline Auto Parts", src: "/client-logos/hubline-auto-parts.png", slug: "hubline-auto-parts", order: 11 },
-  { name: "GoGlobal Educons", src: "/client-logos/goglobal-educons.png", slug: "goglobal-educons", order: 12, fit: "mark" }
+  { name: "Mr Bhahuk Gaming", src: "/client-logos/bhahuk-gaming.png", slug: "bhahuk-gaming", order: 13, fit: "mark" },
+  { name: "Mr JD Gaming", src: "/client-logos/jd-gaming.png", slug: "jd-gaming", order: 14, fit: "mark" }
 ];
 
 for (const logo of logos) {

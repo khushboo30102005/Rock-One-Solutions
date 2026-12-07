@@ -133,6 +133,8 @@ const localClientLogos: ClientLogo[] = [
   { name: "RoadX Auto Parts", logo: "/client-logos/roadx-auto-parts.png" },
   { name: "Hubline Auto Parts", logo: "/client-logos/hubline-auto-parts.png" },
   { name: "GoGlobal Educons", logo: "/client-logos/goglobal-educons.png", fit: "mark" },
+  { name: "Mr Bhahuk Gaming", logo: "/client-logos/bhahuk-gaming.png", fit: "mark" },
+  { name: "Mr JD Gaming", logo: "/client-logos/jd-gaming.png", fit: "mark" },
 ];
 
 const homeSchema = graph(

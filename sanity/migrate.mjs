@@ -336,6 +336,8 @@ async function migrateClientLogos() {
     { name: "RoadX Auto Parts", src: "/client-logos/roadx-auto-parts.png", slug: "roadx-auto-parts" },
     { name: "Hubline Auto Parts", src: "/client-logos/hubline-auto-parts.png", slug: "hubline-auto-parts" },
     { name: "GoGlobal Educons", src: "/client-logos/goglobal-educons.png", slug: "goglobal-educons", fit: "mark" },
+    { name: "Mr Bhahuk Gaming", src: "/client-logos/bhahuk-gaming.png", slug: "bhahuk-gaming", fit: "mark" },
+    { name: "Mr JD Gaming", src: "/client-logos/jd-gaming.png", slug: "jd-gaming", fit: "mark" },
   ];
 
   for (let i = 0; i < logos.length; i++) {
