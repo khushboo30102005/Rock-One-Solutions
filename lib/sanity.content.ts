@@ -1,3 +1,4 @@
+import { stripBrandSuffix } from "@/lib/schema/builders";
 /**
  * Content access layer with Sanity CMS + local fallback.
  *
@@ -271,24 +272,36 @@ async function safeFetch<T>(
   }
 }
 
+/**
+ * Some CMS titles carry the SEO brand suffix ("… | Rock One Solutions").
+ * Show the clean title on the page, and keep the full one as the SEO title
+ * so the <title> tag stays as it was.
+ */
+function withDisplayTitle(post: BlogPost): BlogPost {
+  const clean = stripBrandSuffix(post.title);
+  if (clean === post.title) return post;
+  return { ...post, title: clean, seoTitle: post.seoTitle ?? post.title };
+}
+
 // ─── Public API ────────────────────────────────────────────────────────────
 
 /** All published blog posts, ordered for display. */
 export async function getAllBlogPosts(): Promise<BlogPost[]> {
   const sanityPosts = await safeFetch<SanityBlogPost[]>(BLOG_POSTS_QUERY);
   if (sanityPosts && sanityPosts.length > 0) {
-    return sanityPosts.map(sanityBlogToLocal);
+    return sanityPosts.map(sanityBlogToLocal).map(withDisplayTitle);
   }
-  return localBlogPosts;
+  return localBlogPosts.map(withDisplayTitle);
 }
 
 /** Single blog post by slug. */
 export async function getBlogPostBySlug(slug: string): Promise<BlogPost | undefined> {
   const sanityPost = await safeFetch<SanityBlogPost | null>(BLOG_POST_BY_SLUG_QUERY, { slug });
   if (sanityPost) {
-    return sanityBlogToLocal(sanityPost);
+    return withDisplayTitle(sanityBlogToLocal(sanityPost));
   }
-  return localGetPostBySlug(slug);
+  const local = localGetPostBySlug(slug);
+  return local && withDisplayTitle(local);
 }
 
 /** All blog slugs for static generation. */

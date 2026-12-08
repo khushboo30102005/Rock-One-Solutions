@@ -26,7 +26,7 @@ const collapseWhitespace = (value: string) => value.replace(/\s+/g, " ").trim();
 
 /** Strips the brand suffix some titles carry (e.g. "UX/UI Design | Rock One Solutions"). */
 export function stripBrandSuffix(title: string): string {
-  return title.replace(/\s*[|–—-]\s*Rock One Solutions\s*$/i, "").trim();
+  return title.replace(/\s*[|–—-]\s*Rock One(?: Solutions)?\s*$/i, "").trim();
 }
 
 export function graph(...nodes: Array<SchemaNode | null | undefined | false>): SchemaGraph {
