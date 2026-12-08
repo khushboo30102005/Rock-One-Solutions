@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import HeroBackgroundScene from "@/components/HeroBackgroundScene";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import { formatPostDate } from "./blog-data";
@@ -7,6 +8,7 @@ import { getAllBlogPosts } from "@/lib/sanity.content";
 import JsonLd from "@/components/JsonLd";
 import { graph, itemListNode, webPageNode } from "@/lib/schema/builders";
 import { SCHEMA_IDS } from "@/lib/schema/site";
+import "../page-hero.css";
 import "./blog.css";
 
 export const metadata: Metadata = {
@@ -32,6 +34,7 @@ const arrow = (
 export default async function BlogIndexPage() {
   const blogPosts = await getAllBlogPosts();
   const [featured, ...rest] = blogPosts;
+  const topics = Array.from(new Set(blogPosts.map((post) => post.category)));
   const blogSchema = graph(
     webPageNode({
       type: "CollectionPage",
@@ -49,20 +52,78 @@ export default async function BlogIndexPage() {
   return (
     <>
       <JsonLd data={blogSchema} />
-      <SiteHeader active="blog" />
+      <SiteHeader active="blog" tone="dark" />
 
       <main className="blog-main">
-        <section className="blog-hero" aria-labelledby="blog-hero-title">
-          <div className="blog-hero-inner">
-            <span className="about-badge">Growth notes</span>
-            <h1 id="blog-hero-title">
-              Sharper thinking for websites,
-              <span> automation, and revenue.</span>
-            </h1>
-            <p>
-              Short, practical pieces on the things that actually move the number —
-              written from projects we have shipped, not from a keyword list.
-            </p>
+        <section className="svc-hero svc-hero-index svc-hero-page" aria-labelledby="blog-hero-title">
+          <HeroBackgroundScene />
+
+          <div className="svc-hero-meta">
+            <nav className="svc-hero-crumbs" aria-label="Breadcrumb">
+              <Link href="/">Home</Link>
+              <span aria-hidden="true">/</span>
+              <span aria-current="page">Blog</span>
+            </nav>
+            <span className="svc-hero-meta-right">
+              {blogPosts.length} notes · Bengaluru, India
+            </span>
+          </div>
+
+          <div className="svc-hero-grid">
+            <div className="svc-hero-copy">
+              <span className="svc-hero-eyebrow">
+                <span className="svc-hero-dot" aria-hidden="true" />
+                Growth notes
+              </span>
+              <h1 id="blog-hero-title" className="is-long">
+                Sharper thinking for websites, automation, and revenue.
+              </h1>
+              <p className="svc-hero-tagline">
+                Practical notes written for operators, not for search engines.
+              </p>
+              <p className="svc-hero-summary">
+                Short, practical pieces on the things that actually move the number —
+                written from projects we have shipped, not from a keyword list.
+              </p>
+              <div className="svc-hero-actions">
+                <Link href={`/blog/${featured.slug}`} className="svc-btn-primary">
+                  Read the latest note {arrow}
+                </Link>
+                <Link href="/contact" className="svc-btn-ghost">
+                  Start a Project
+                </Link>
+              </div>
+              <ul className="svc-hero-assurances" aria-label="Topics">
+                {topics.slice(0, 4).map((topic) => (
+                  <li key={topic}>{topic}</li>
+                ))}
+              </ul>
+            </div>
+
+            <aside className="svc-hero-panel svc-hero-areas" aria-label="Recent notes">
+              <div className="svc-hero-areas-head">
+                <span>Recent notes</span>
+                <small>{formatPostDate(featured.date)}</small>
+              </div>
+              <ul>
+                {blogPosts.slice(0, 3).map((post, index) => (
+                  <li key={post.slug}>
+                    <Link href={`/blog/${post.slug}`}>
+                      <span className="svc-area-icon svc-area-num" aria-hidden="true">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                      <span className="svc-area-copy">
+                        <strong>{post.title}</strong>
+                        <small>
+                          {post.category} · {post.readTime}
+                        </small>
+                      </span>
+                      <span className="svc-area-arrow">{arrow}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </aside>
           </div>
         </section>
 

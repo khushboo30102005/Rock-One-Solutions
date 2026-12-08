@@ -9,6 +9,8 @@ import TrackedContactLink from "@/components/TrackedContactLink";
 import JsonLd from "@/components/JsonLd";
 import { faqPageNode, faqsFromQa, graph, webPageNode } from "@/lib/schema/builders";
 import { SCHEMA_IDS } from "@/lib/schema/site";
+import { allServices, serviceCategories } from "../services/services-data";
+import "../page-hero.css";
 import "./about.css";
 
 export const metadata: Metadata = {
@@ -220,53 +222,97 @@ export default function AboutPage() {
     <>
       <JsonLd data={aboutSchema} />
       <ScrollAnimator />
-      <SiteHeader active="about" />
+      <SiteHeader active="about" tone="dark" />
 
       <main className="about-main">
-        <section className="about-hero" aria-labelledby="about-hero-title">
+        <section className="svc-hero svc-hero-index svc-hero-page" aria-labelledby="about-hero-title">
           <HeroBackgroundScene />
-          <div className="about-hero-meta">
-            <span>Bengaluru, India</span>
-            <span>Development | AI Automation | Revenue Systems</span>
+
+          <div className="svc-hero-meta">
+            <nav className="svc-hero-crumbs" aria-label="Breadcrumb">
+              <Link href="/">Home</Link>
+              <span aria-hidden="true">/</span>
+              <span aria-current="page">About</span>
+            </nav>
+            <span className="svc-hero-meta-right">Bengaluru, India</span>
           </div>
-          <div className="about-hero-inner">
-            <span className="about-badge">About Rock One Solutions</span>
-            <h1 id="about-hero-title">
-              About Rock One Solutions Your Tech & AI 
-              <span> Solutions Partner.</span>
-            </h1>
-            <p>
-              We are a Bengaluru studio building websites, CRM workflows, and
-              clean handoffs for teams like Intracia Technologies, Mee Auto Parts,
-              Ferme Foods, and Mee Car Rentals.
-            </p>
-            <div className="about-hero-actions">
-              <Link href="/contact" className="about-btn-primary">
-                Start a Project {arrow}
-              </Link>
-              <TrackedContactLink href="tel:+918197731627" className="about-btn-ghost">
-                Speak with our expert
-              </TrackedContactLink>
+
+          <div className="svc-hero-grid">
+            <div className="svc-hero-copy">
+              <span className="svc-hero-eyebrow">
+                <span className="svc-hero-dot" aria-hidden="true" />
+                About Rock One Solutions
+              </span>
+              <h1 id="about-hero-title" className="is-long">
+                About Rock One Solutions Your Tech &amp; AI Solutions Partner.
+              </h1>
+              <p className="svc-hero-tagline">
+                Design, systems, and growth handled as one connected layer.
+              </p>
+              <p className="svc-hero-summary">
+                We are a Bengaluru studio building websites, CRM workflows, and
+                clean handoffs for teams like Intracia Technologies, Mee Auto Parts,
+                Ferme Foods, and Mee Car Rentals.
+              </p>
+              <div className="svc-hero-actions">
+                <Link href="/contact" className="svc-btn-primary">
+                  Start a Project {arrow}
+                </Link>
+                <TrackedContactLink href="tel:+918197731627" className="svc-btn-ghost">
+                  Speak with our expert
+                </TrackedContactLink>
+              </div>
+              <ul className="svc-hero-assurances" aria-label="What we do">
+                <li>Development</li>
+                <li>AI Automation</li>
+                <li>Revenue Systems</li>
+              </ul>
             </div>
+
+            <aside className="svc-hero-panel svc-hero-areas" aria-label="Rock One operating strengths">
+              <div className="svc-hero-areas-head">
+                <span>How we work</span>
+              </div>
+              <ul>
+                {[
+                  ["Premium digital presence", "Websites and experience"],
+                  ["CRM and workflow clarity", "Software and systems"],
+                  ["Revenue-focused execution", "Growth and marketing"]
+                ].map(([title, area], index) => (
+                  <li key={title}>
+                    <div className="svc-area-row">
+                      <span className="svc-area-icon svc-area-num" aria-hidden="true">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                      <span className="svc-area-copy">
+                        <strong>{title}</strong>
+                        <small>{area}</small>
+                      </span>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </aside>
           </div>
-          <aside className="about-hero-proof" aria-label="Rock One operating strengths">
-            <span>How we work</span>
-            <strong>Design, systems, and growth handled as one connected layer.</strong>
-            <div className="about-proof-stack">
-              <div>
-                <small>01</small>
-                <b>Premium digital presence</b>
-              </div>
-              <div>
-                <small>02</small>
-                <b>CRM and workflow clarity</b>
-              </div>
-              <div>
-                <small>03</small>
-                <b>Revenue-focused execution</b>
-              </div>
+
+          <dl className="svc-hero-outcomes svc-hero-stats" aria-label="Rock One at a glance">
+            <div>
+              <dt>Projects delivered</dt>
+              <dd>20+</dd>
             </div>
-          </aside>
+            <div>
+              <dt>Focused services</dt>
+              <dd>{allServices.length}</dd>
+            </div>
+            <div>
+              <dt>Practice areas</dt>
+              <dd>{serviceCategories.length}</dd>
+            </div>
+            <div>
+              <dt>Partner for website, systems, and growth</dt>
+              <dd>1</dd>
+            </div>
+          </dl>
         </section>
 
         <section className="about-who" aria-labelledby="about-who-title">

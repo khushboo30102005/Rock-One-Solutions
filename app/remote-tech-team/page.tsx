@@ -9,6 +9,7 @@ import TrackedContactLink from "@/components/TrackedContactLink";
 import JsonLd from "@/components/JsonLd";
 import { faqPageNode, faqsFromQa, graph, serviceNode, webPageNode } from "@/lib/schema/builders";
 import { SCHEMA_IDS } from "@/lib/schema/site";
+import "../page-hero.css";
 import "./remote-tech-team.css";
 
 export const metadata: Metadata = {
@@ -154,60 +155,88 @@ export default function RemoteTechTeamPage() {
     <>
       <JsonLd data={remoteSchema} />
       <ScrollAnimator />
-      <SiteHeader active="remote" />
+      <SiteHeader active="remote" tone="dark" />
 
       <main className="remote-main">
-        <section className="remote-hero" aria-labelledby="remote-hero-title">
+        <section className="svc-hero svc-hero-index svc-hero-page" aria-labelledby="remote-hero-title">
           <HeroBackgroundScene />
-          <div className="remote-hero-meta">
-            <span>Bengaluru, India</span>
-            <span>Priority remote support for recurring technical work</span>
+
+          <div className="svc-hero-meta">
+            <nav className="svc-hero-crumbs" aria-label="Breadcrumb">
+              <Link href="/">Home</Link>
+              <span aria-hidden="true">/</span>
+              <span aria-current="page">Remote Team</span>
+            </nav>
+            <span className="svc-hero-meta-right">Remote support · Bengaluru, India</span>
           </div>
 
-          <div className="remote-hero-grid">
-            <div className="remote-hero-copy">
-              <span className="remote-label">(REMOTE TEAM)</span>
-              <h1 id="remote-hero-title">
-                Remote Tech Support Team
-              </h1>
-              <p>
+          <div className="svc-hero-grid">
+            <div className="svc-hero-copy">
+              <span className="svc-hero-eyebrow">
+                <span className="svc-hero-dot" aria-hidden="true" />
+                Remote team
+              </span>
+              <h1 id="remote-hero-title">Remote Tech Support Team</h1>
+              <p className="svc-hero-tagline">
+                Priority remote support for recurring technical work.
+              </p>
+              <p className="svc-hero-summary">
                 For companies with regular website, software, CRM, SEO, or
                 automation tasks that need priority attention inside a planned
                 remote support shift.
               </p>
-              <div className="remote-hero-actions">
-                <Link href="/contact" className="about-btn-primary">
+              <div className="svc-hero-actions">
+                <Link href="/contact" className="svc-btn-primary">
                   Discuss your workload {arrow}
                 </Link>
-                <TrackedContactLink href="tel:+918197731627" className="about-btn-ghost">
+                <TrackedContactLink href="tel:+918197731627" className="svc-btn-ghost">
                   +91 8197731627
                 </TrackedContactLink>
               </div>
+              <ul className="svc-hero-assurances" aria-label="Typical support work">
+                {supportScope.slice(0, 4).map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
             </div>
 
-            <aside className="remote-shift-card" aria-label="Remote team operating model">
-              <span>Operating model</span>
-              <strong>Agreed shift. First-priority work.</strong>
-              <p>
-                Your tasks stay protected during the agreed timing window. If one
-                important task uses the whole shift, that is part of the model.
-              </p>
-              <div className="remote-shift-grid">
-                <div>
-                  <small>Best for</small>
-                  <b>1-2 hrs/day</b>
-                </div>
-                <div>
-                  <small>Support</small>
-                  <b>Remote</b>
-                </div>
-                <div>
-                  <small>Urgency</small>
-                  <b>In-shift first</b>
-                </div>
+            <aside className="svc-hero-panel svc-hero-areas" aria-label="Remote team operating model">
+              <div className="svc-hero-areas-head">
+                <span>Operating model</span>
+                <small>Agreed shift. First-priority work.</small>
               </div>
+              <ul>
+                {priorityRules.map((rule, index) => (
+                  <li key={rule.title}>
+                    <div className="svc-area-row">
+                      <span className="svc-area-icon svc-area-num" aria-hidden="true">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                      <span className="svc-area-copy">
+                        <strong>{rule.title}</strong>
+                        <small>{rule.body}</small>
+                      </span>
+                    </div>
+                  </li>
+                ))}
+              </ul>
             </aside>
           </div>
+
+          <dl className="svc-hero-outcomes svc-hero-stats is-3" aria-label="Remote team at a glance">
+            <div>
+              <dt>Best for</dt>
+              <dd>1–2 hrs/day</dd>
+            </div>
+            <div>
+              <dt>Support</dt>
+              <dd>Remote</dd>
+            </div>
+            <div>
+              <dt>Urgency</dt>
+              <dd>In-shift first</dd>
+            </div>
+          </dl>
         </section>
 
         <section className="remote-fit flow-section" aria-labelledby="remote-fit-title">

@@ -21,6 +21,7 @@ import {
   servicesFaqs,
   whyPoints
 } from "./services-data";
+import "../page-hero.css";
 import "./services.css";
 
 export const metadata: Metadata = {
