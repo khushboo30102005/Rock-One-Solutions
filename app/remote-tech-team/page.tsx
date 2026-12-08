@@ -12,14 +12,14 @@ import { SCHEMA_IDS } from "@/lib/schema/site";
 import "./remote-tech-team.css";
 
 export const metadata: Metadata = {
-  title: "Hire Dedicated Remote Tech Teams | Rock One Solutions",
+  title: "Dedicated Remote Tech Support Team | Rock One Solutions",
   description:
-    "Scale development capacity with dedicated remote tech teams for CRM, web, app and automation projects.",
+    "Get reliable, protected remote tech support shifts for recurring website, CRM, and daily operational tasks without hiring full-time staff.",
   alternates: { canonical: "/remote-tech-team/" },
   openGraph: {
-    title: "Hire Dedicated Remote Tech Teams | Rock One Solutions",
+    title: "Dedicated Remote Tech Support Team | Rock One Solutions",
     description:
-      "Scale development capacity with dedicated remote tech teams for CRM, web, app and automation projects.",
+      "Get reliable, protected remote tech support shifts for recurring website, CRM, and daily operational tasks without hiring full-time staff.",
     url: "/remote-tech-team/",
     type: "website",
   },
@@ -168,7 +168,7 @@ export default function RemoteTechTeamPage() {
             <div className="remote-hero-copy">
               <span className="remote-label">(REMOTE TEAM)</span>
               <h1 id="remote-hero-title">
-                Dedicated Remote Tech Teams by Rock One Solutions
+                Remote Tech Support Team
               </h1>
               <p>
                 For companies with regular website, software, CRM, SEO, or

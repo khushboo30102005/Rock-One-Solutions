@@ -133,6 +133,7 @@ export default async function ServiceDetailPage({
 
   const path = `/services/${service.slug}/`;
   const serviceName = stripBrandSuffix(service.title);
+  const heading = service.h1 ?? serviceName;
   const serviceSchema = graph(
     webPageNode({
       path,
@@ -187,8 +188,8 @@ export default async function ServiceDetailPage({
                 <span className="svc-hero-dot" aria-hidden="true" />
                 {category.name}
               </span>
-              <h1 id="service-title" className={serviceName.length > 30 ? "is-long" : undefined}>
-                {serviceName}
+              <h1 id="service-title" className={heading.length > 30 ? "is-long" : undefined}>
+                {heading}
               </h1>
               <p className="svc-hero-tagline">{service.tagline}</p>
               <p className="svc-hero-summary">{service.summary}</p>

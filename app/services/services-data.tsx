@@ -9,6 +9,8 @@ export type Service = {
   imageAlt: string;
   tagline: string;
   summary: string;
+  /** Optional page H1; falls back to title. Keeps short title for cards, footer, breadcrumbs. */
+  h1?: string;
   /** Optional SEO overrides; fall back to "<title> | Rock One Solutions" and summary. */
   metaTitle?: string;
   metaDescription?: string;
@@ -56,11 +58,15 @@ export const serviceCategories: ServiceCategory[] = [
       {
         slug: "custom-website-development",
         title: "Custom Web Development",
+        h1: "Website Development Company",
         image: "/service-detail-visuals/custom-website-development-v2.png",
         imageAlt: "Custom website development workspace with website screens, code, and wireframes",
         tagline: "Premium, conversion-led websites built to earn trust fast.",
         summary:
-          "Get high-converting, lightning-fast custom websites engineered for performance and seamless CMS control by Rock One Solutions. Request a free quote today",
+          "Rock One Solutions is a website development company that designs and builds bespoke, responsive websites with a CMS your team can edit. Request a free quote today.",
+        metaTitle: "Website Development Company & Custom Web Solutions | Rock One",
+        metaDescription:
+          "Partner with a trusted website development company. We design and build bespoke, responsive websites with editable CMS for growing businesses.",
         deliverables: [
           "Bespoke UI design and front-end build",
           "Conversion-focused page structure and copy guidance",
@@ -120,11 +126,15 @@ export const serviceCategories: ServiceCategory[] = [
       {
         slug: "ecommerce-development",
         title: "eCommerce Development",
+        h1: "eCommerce Website Development Company",
         image: "/service-detail-visuals/ecommerce-development.png",
         imageAlt: "Ecommerce storefront development workspace with product, checkout, and order flow materials",
         tagline: "Storefronts built for clean discovery and confident checkout.",
         summary:
           "Shopify and CMS-based storefronts designed for effortless product discovery, a smooth checkout, and an operational handoff your team can actually manage.",
+        metaTitle: "eCommerce Website Development Company | Rock One Solutions",
+        metaDescription:
+          "Build and scale your online store with an eCommerce website development company—custom storefronts, checkout, payments, and order workflows.",
         deliverables: [
           "Store design and build",
           "Product and catalog setup",
@@ -158,14 +168,15 @@ export const serviceCategories: ServiceCategory[] = [
       {
         slug: "custom-software-development",
         title: "Custom Software & Enterprise Solutions",
+        h1: "Custom Software Development Company",
         image: "/service-detail-visuals/custom-software-development-v2.png",
         imageAlt: "Custom software development workspace with internal tool screens and architecture plans",
         tagline: "Purpose-built tools that replace scattered spreadsheets.",
         summary:
           "Solve complex operational challenges with tailor-made software solutions from Rock One Solutions. Scalable ERPs, secure web portals, and database management.",
-        metaTitle: "Custom Software & ERP Development | Rock One Solutions",
+        metaTitle: "Custom Software Development Company | Rock One Solutions",
         metaDescription:
-          "Custom CRM development, scalable ERP systems, secure web portals and database management designed to streamline your business operations.",
+          "Build secure web applications, client portals, role-based access, and custom reporting with an experienced custom software development company.",
         deliverables: [
           "Discovery and solution design",
           "Custom web application build",
@@ -203,13 +214,15 @@ export const serviceCategories: ServiceCategory[] = [
       {
         slug: "crm-systems",
         title: "Custom CRM Systems",
+        h1: "Custom CRM Software Development",
         image: "/service-detail-visuals/crm-systems-v2.png",
         imageAlt: "CRM systems workspace with lead pipeline screen and follow-up flow planning",
         tagline: "Custom CRM Development & Business Lead Management Systems",
         summary:
           "Streamline your sales pipeline and customer management with custom CRM systems. Rock One Solutions builds tailored CRMs to automate workflows and drive business growth.",
+        metaTitle: "Custom CRM Software Development Services | Rock One Solutions",
         metaDescription:
-          "Custom CRM systems tailored to your sales pipeline and customer management needs, with automated workflows that reduce manual follow-ups.",
+          "Manage leads, follow-ups, and sales dashboards with custom CRM software development built around your exact sales workflow.",
         deliverables: [
           "Lead capture and pipeline setup",
           "Contact and account records",
@@ -225,11 +238,15 @@ export const serviceCategories: ServiceCategory[] = [
       {
         slug: "erp-systems",
         title: "ERP Systems",
+        h1: "Custom ERP Software Development",
         image: "/service-detail-visuals/erp-systems.png",
         imageAlt: "ERP systems workspace with operations dashboard, order documents, and dispatch planning",
         tagline: "Operations, approvals, and reporting in one flow.",
         summary:
           "Connect tasks, departments, approvals, documents, billing, and delivery status into one operating layer that keeps everyone aligned and accountable.",
+        metaTitle: "Custom ERP Software Development Company | Rock One Solutions",
+        metaDescription:
+          "Streamline approvals, billing, inventory, and reporting with custom ERP software development tailored to your business processes.",
         deliverables: [
           "Process and module mapping",
           "Approvals and document flows",
@@ -245,13 +262,14 @@ export const serviceCategories: ServiceCategory[] = [
       {
         slug: "workflow-automation",
         title: "Business Process & Workflow Automation Services",
+        h1: "Workflow Automation Services",
         image: "/service-detail-visuals/workflow-automation-v2.png",
         imageAlt: "Workflow automation workspace showing form, email, CRM, and approval handoff planning",
         tagline: "Connect the steps and remove the busywork.",
         summary: "Eliminate manual tasks with custom business workflow automation. We seamlessly integrate CRMs, third-party apps, and web forms to streamline operations, save time, and prevent costly errors.",
         metaTitle: "Business Workflow Automation Services | Rock One Solutions",
         metaDescription:
-          "Custom workflow automation that connects web forms, CRM routing, instant alerts and follow-ups so your team spends less time on manual tasks.",
+          "Eliminate manual handoffs with business workflow automation services—connecting your CRM, alerts, and third-party tools seamlessly.",
         deliverables: [
           "Workflow and trigger mapping",
           "Automated handoffs and alerts",
@@ -404,11 +422,15 @@ export const serviceCategories: ServiceCategory[] = [
       {
         slug: "ai-consultation",
         title: "AI Consultation",
+        h1: "AI Consultation Services",
         image: "/service-detail-visuals/ai-consultation.png",
         imageAlt: "AI consultation workshop with process maps, use-case cards, and assistant interface",
         tagline: "A clear, practical plan to adopt AI where it helps.",
         summary:
           "We analyze your business goals and map a clear, step-by-step AI adoption plan — focused on real, useful outcomes rather than hype.",
+        metaTitle: "AI Consultation Services & Rollout Roadmap | Rock One Solutions",
+        metaDescription:
+          "Get practical AI consultation services, readiness assessments, use-case roadmaps, and tooling guidance tailored to your business workflows.",
         deliverables: [
           "Opportunity and readiness assessment",
           "Prioritized AI use-case roadmap",
